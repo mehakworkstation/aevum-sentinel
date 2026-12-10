@@ -1,10 +1,49 @@
-import { requestSchema, inspect, demoPolicy } from '../../../lib/risk';
+
+import {
+  requestSchema,
+  inspect,
+  demoPolicy
+} from '../../../lib/risk';
+
+import {
+  protect,
+  readLimitedJSON
+} from '../../../lib/api-security';
+
 export async function POST(request: Request) {
- try {
- const raw = await request.text();
- if(raw.length>8192) return Response.json({error:'Request too large'},{status:413});
- const parsed = requestSchema.safeParse(JSON.parse(raw));
- if(!parsed.success) return Response.json({error:'Invalid payment',issues:parsed.error.issues},{status:400});
- return Response.json(inspect(parsed.data,demoPolicy));
- } catch { return Response.json({error:'Invalid request'},{status:400}); }
+  const denied = await protect(request, 'inspect');
+  if (denied) return denied;
+
+  const headers = {
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff'
+  };
+
+  try {
+    const body = await readLimitedJSON(request);
+    const parsed = requestSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return Response.json(
+        { error: 'Invalid payment' },
+        { status: 400, headers }
+      );
+    }
+
+    return Response.json(
+      inspect(parsed.data, demoPolicy),
+      { headers }
+    );
+
+  } catch (error) {
+    const oversized = error instanceof Error
+      && error.message === 'Request too large';
+
+    return Response.json(
+      { error: oversized
+          ? 'Request too large'
+          : 'Invalid request' },
+      { status: oversized ? 413 : 400, headers }
+    );
+  }
 }
