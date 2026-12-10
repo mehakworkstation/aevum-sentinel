@@ -456,8 +456,6 @@ Solo developer and creator of Aevum Sentinel.
 
 Built using QDay Aevum, Google Gemini, Upstash Redis, OpenZeppelin, Next.js, Viem, Ethers.js, Ganache and Vercel.
 
-Visual design inspiration: [Loopsii](https://loopsii.com/).
-
 ---
 
 # AEVUM SENTINEL
