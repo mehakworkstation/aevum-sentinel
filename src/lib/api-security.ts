@@ -57,7 +57,7 @@ export async function protect(
   }
 
   try {
-    const redis = Redis.fromEnv();
+    const redis = new Redis({ url: (process.env.UPSTASH_REDIS_REST_URL || "").trim(), token: (process.env.UPSTASH_REDIS_REST_TOKEN || "").trim() });
 
     const ip = process.env.VERCEL
       ? request.headers.get('x-vercel-forwarded-for')
@@ -137,5 +137,6 @@ export async function readLimitedJSON(request: Request) {
     reader.releaseLock();
   }
 }
+
 
 
