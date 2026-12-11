@@ -55,6 +55,31 @@ Gemini interprets payment instructions. Sentinel evaluates security policies. Hu
 | Operating dashboard | [Launch Control Center](https://aevum-sentinel.vercel.app/dashboard) |
 | Source code | [GitHub Repository](https://github.com/mehakworkstation/aevum-sentinel) |
 
+
+## Product Showcase
+
+### The Sentinel Experience
+
+![Aevum Sentinel Landing Page](screenshots/landing.png)
+
+### Operating Dashboard
+
+![Sentinel Control Center](screenshots/overview.png)
+
+### Intelligent Payment Security
+
+| Policy Passed | Human Review Required |
+|---|---|
+| ![Policy Passed](screenshots/copilot.png) | ![Review Required](screenshots/copilot-review.png) |
+
+| Payment Blocked | Attack Laboratory |
+|---|---|
+| ![Payment Blocked](screenshots/copilot-blocked.png) | ![Attack Laboratory](screenshots/attack-lab.png) |
+
+These screenshots demonstrate the live application and its demonstration security policies. No real funds are transferred.
+
+---
+
 ## System Architecture
 
 ```mermaid
@@ -212,8 +237,8 @@ A local production-server test submitted 32 consecutive Inspector requests.
 
 | Result | Count |
 |---|---:|
-| Successful requests — HTTP 200 | 30 |
-| Rate-limited requests — HTTP 429 | 2 |
+| Successful requests â€” HTTP 200 | 30 |
+| Rate-limited requests â€” HTTP 429 | 2 |
 | Total requests | 32 |
 
 The configured Inspector limit was successfully enforced during this test.
@@ -371,35 +396,35 @@ Live deployment and settlement require testnet gas and stablecoin funding.
 
 ```text
 aevum-sentinel/
-├── public/
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   ├── copilot/
-│   │   │   └── inspect/
-│   │   ├── dashboard/
-│   │   ├── copilot-panel.tsx
-│   │   ├── wallet-panel.tsx
-│   │   ├── vault-panel.tsx
-│   │   ├── vault-artifact.ts
-│   │   ├── motion-controls.tsx
-│   │   ├── pendulum.tsx
-│   │   ├── landing.css
-│   │   └── page.tsx
-│   └── lib/
-│       ├── api-security.ts
-│       ├── risk.ts
-│       ├── risk.test.mjs
-│       ├── copilot.mjs
-│       └── copilot.test.mjs
-├── sentinel-contracts/
-│   ├── contracts/
-│   │   ├── SentinelVault.sol
-│   │   └── MockUSD.sol
-│   ├── compile.mjs
-│   ├── test.mjs
-│   └── demo.mjs
-└── README.md
+â”œâ”€â”€ public/
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â”‚   â”œâ”€â”€ copilot/
+â”‚   â”‚   â”‚   â””â”€â”€ inspect/
+â”‚   â”‚   â”œâ”€â”€ dashboard/
+â”‚   â”‚   â”œâ”€â”€ copilot-panel.tsx
+â”‚   â”‚   â”œâ”€â”€ wallet-panel.tsx
+â”‚   â”‚   â”œâ”€â”€ vault-panel.tsx
+â”‚   â”‚   â”œâ”€â”€ vault-artifact.ts
+â”‚   â”‚   â”œâ”€â”€ motion-controls.tsx
+â”‚   â”‚   â”œâ”€â”€ pendulum.tsx
+â”‚   â”‚   â”œâ”€â”€ landing.css
+â”‚   â”‚   â””â”€â”€ page.tsx
+â”‚   â””â”€â”€ lib/
+â”‚       â”œâ”€â”€ api-security.ts
+â”‚       â”œâ”€â”€ risk.ts
+â”‚       â”œâ”€â”€ risk.test.mjs
+â”‚       â”œâ”€â”€ copilot.mjs
+â”‚       â””â”€â”€ copilot.test.mjs
+â”œâ”€â”€ sentinel-contracts/
+â”‚   â”œâ”€â”€ contracts/
+â”‚   â”‚   â”œâ”€â”€ SentinelVault.sol
+â”‚   â”‚   â””â”€â”€ MockUSD.sol
+â”‚   â”œâ”€â”€ compile.mjs
+â”‚   â”œâ”€â”€ test.mjs
+â”‚   â””â”€â”€ demo.mjs
+â””â”€â”€ README.md
 ```
 
 ## Real-World Applications
@@ -450,7 +475,7 @@ Do not use this prototype to manage real financial assets.
 
 Solo developer and creator of Aevum Sentinel.
 
-[GitHub — mehakworkstation](https://github.com/mehakworkstation)
+[GitHub â€” mehakworkstation](https://github.com/mehakworkstation)
 
 ## Acknowledgements
 
