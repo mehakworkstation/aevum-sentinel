@@ -1,6 +1,9 @@
 # AEVUM SENTINEL
 
-![Aevum Sentinel](public/sentinel-logo.png)
+<p align="center">
+  <img src="public/sentinel-brand.png" alt="Aevum Sentinel" width="280">
+</p>
+
 
 ### MONEY MOVES. TRUST MOVES FIRST.
 
