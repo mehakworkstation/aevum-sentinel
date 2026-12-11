@@ -1,7 +1,7 @@
 # AEVUM SENTINEL
 
 <p align="center">
-  <img src="public/sentinel-brand.png" alt="Aevum Sentinel" width="280">
+  <img src="public/sentinel-brand.png" alt="Aevum Sentinel" width="100%">
 </p>
 
 
